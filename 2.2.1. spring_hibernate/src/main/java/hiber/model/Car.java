@@ -8,7 +8,7 @@ public class Car {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private long id;
 
     @Column(name = "model")
     private String model;
@@ -16,16 +16,8 @@ public class Car {
     @Column(name = "series")
     private int series;
 
-    public User getOwner() {
-        return owner;
-    }
-
-    public void setOwner(User owner) {
-        this.owner = owner;
-    }
-
     @OneToOne
-    @JoinColumn(name = "owner", referencedColumnName = "id")
+    @JoinColumn(name = "user_id" , referencedColumnName = "id")
     private User owner;
 
     public Car() {
@@ -36,7 +28,7 @@ public class Car {
         this.series = series;
     }
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
@@ -58,5 +50,13 @@ public class Car {
 
     public void setSeries(int series) {
         this.series = series;
+    }
+
+    public User getOwner() {
+        return owner;
+    }
+
+    public void setOwner(User owner) {
+        this.owner = owner;
     }
 }

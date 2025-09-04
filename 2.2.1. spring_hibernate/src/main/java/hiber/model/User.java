@@ -25,6 +25,11 @@ public class User {
     @Cascade(org.hibernate.annotations.CascadeType.ALL)
     private Car car;
 
+    public void setCar(Car car) {
+        this.car = car;
+        car.setOwner(this);
+    }
+
     public User() {
     }
 
